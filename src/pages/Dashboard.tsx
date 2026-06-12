@@ -7,32 +7,16 @@ import ViewPresets from '@/components/ui/ViewPresets';
 import type { ViewPresetKey } from '@/components/ui/ViewPresets';
 import MarathonScene from '@/components/three/MarathonScene';
 import { useRunnerStore } from '@/store';
+import { useRealTimeSimulation } from '@/hooks/useRealTimeSimulation';
 
 export default function Dashboard() {
-  const { runners, selectedRunnerId, updateRunnerVitals, setSelectedRunner } = useRunnerStore();
+  const { runners, selectedRunnerId, setSelectedRunner } = useRunnerStore();
   const [activePreset, setActivePreset] = useState<ViewPresetKey>('global');
+  const { startSimulation } = useRealTimeSimulation();
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      const indicesToUpdate = new Set<number>();
-      const count = Math.floor(Math.random() * 5) + 3;
-      while (indicesToUpdate.size < count && indicesToUpdate.size < runners.length) {
-        indicesToUpdate.add(Math.floor(Math.random() * runners.length));
-      }
-      indicesToUpdate.forEach((idx) => {
-        const runner = runners[idx];
-        const hrDelta = Math.floor(Math.random() * 11) - 5;
-        const spo2Delta = Math.floor(Math.random() * 5) - 2;
-        const paceDelta = Math.floor(Math.random() * 21) - 10;
-        updateRunnerVitals(runner.id, {
-          heartRate: Math.max(50, Math.min(200, runner.heartRate + hrDelta)),
-          bloodOxygen: Math.max(80, Math.min(100, runner.bloodOxygen + spo2Delta)),
-          pace: Math.max(180, Math.min(600, runner.pace + paceDelta)),
-        });
-      });
-    }, 2000);
-    return () => clearInterval(interval);
-  }, [runners, updateRunnerVitals]);
+    startSimulation();
+  }, [startSimulation]);
 
   const handlePresetChange = useCallback((preset: ViewPresetKey) => {
     setActivePreset(preset);
@@ -89,7 +73,7 @@ export default function Dashboard() {
                   >
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-400" />
                     <span>{runner.name}</span>
-                    <span className="text-red-400 font-mono tabular-nums">{runner.heartRate}bpm</span>
+                    <span className="text-red-400 font-mono tabular-nums">{Math.round(runner.heartRate)}bpm</span>
                   </button>
                 ))}
             </div>

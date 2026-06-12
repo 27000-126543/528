@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { Runner } from '../types';
 import { mockRunners } from '../data';
+import { MARATHON_DISTANCE } from '../utils/trackUtils';
 
 interface RunnerState {
   runners: Runner[];
@@ -21,13 +22,23 @@ export const useRunnerStore = create<RunnerState>((set, get) => ({
     set((state) => ({
       runners: state.runners.map((runner) =>
         runner.id === runnerId
-          ? {
-              ...runner,
-              ...vitals,
-              isAbnormal:
-                (vitals.heartRate !== undefined && vitals.heartRate > 170) ||
-                (vitals.bloodOxygen !== undefined && vitals.bloodOxygen < 90),
-            }
+          ? (() => {
+              const newPace = vitals.pace ?? runner.pace;
+              const predictedFinishTime = newPace * MARATHON_DISTANCE;
+              return {
+                ...runner,
+                ...vitals,
+                predictedFinishTime:
+                  vitals.pace !== undefined || vitals.distance !== undefined
+                    ? Math.round(predictedFinishTime * 100) / 100
+                    : runner.predictedFinishTime,
+                isAbnormal:
+                  (vitals.heartRate !== undefined && vitals.heartRate > 170) ||
+                  (vitals.bloodOxygen !== undefined && vitals.bloodOxygen < 90) ||
+                  ((vitals.heartRate === undefined && vitals.bloodOxygen === undefined) &&
+                    runner.isAbnormal),
+              };
+            })()
           : runner
       ),
     })),
