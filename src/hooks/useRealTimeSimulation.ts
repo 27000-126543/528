@@ -154,9 +154,9 @@ export function useRealTimeSimulation() {
         const minRate = Math.min(waterRate, gelRate);
 
         let status: 'normal' | 'low' | 'critical' = 'normal';
-        if (minRate < 0.3) {
+        if (minRate < 0.1) {
           status = 'critical';
-        } else if (minRate < 0.5) {
+        } else if (minRate < 0.2) {
           status = 'low';
         }
 

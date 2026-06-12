@@ -81,8 +81,8 @@ export default function RunnerDetail({ runnerId, onClose }: RunnerDetailProps) {
         formatter: (params: unknown) => {
           const p = (params as Array<{ axisValue: string; value: number }>)[0];
           const pace = p.value;
-          const min = Math.floor(pace / 60);
-          const sec = pace % 60;
+          const min = Math.floor(pace);
+          const sec = Math.round((pace - min) * 60);
           return `${p.axisValue}<br/>配速: ${min}'${sec.toString().padStart(2, '0')}"`;
         },
       },
@@ -100,7 +100,7 @@ export default function RunnerDetail({ runnerId, onClose }: RunnerDetailProps) {
           color: '#64748b',
           fontSize: 9,
           formatter: (value: number) => {
-            const min = Math.floor(value / 60);
+            const min = Math.floor(value);
             return `${min}'`;
           },
         },
@@ -146,22 +146,23 @@ export default function RunnerDetail({ runnerId, onClose }: RunnerDetailProps) {
 
   if (!runnerId || !selectedRunner) return null;
 
-  const formatPace = (seconds: number) => {
-    const min = Math.floor(seconds / 60);
-    const sec = seconds % 60;
+  const formatPace = (paceMinPerKm: number) => {
+    const min = Math.floor(paceMinPerKm);
+    const sec = Math.round((paceMinPerKm - min) * 60);
     return `${min}'${sec.toString().padStart(2, '0')}"`;
   };
 
-  const formatTime = (seconds: number) => {
-    const h = Math.floor(seconds / 3600);
-    const m = Math.floor((seconds % 3600) / 60);
-    const s = seconds % 60;
+  const formatTime = (totalMinutes: number) => {
+    const totalSeconds = Math.round(totalMinutes * 60);
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
     return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s
       .toString()
       .padStart(2, '0')}`;
   };
 
-  const distanceKm = (selectedRunner.distance / 1000).toFixed(2);
+  const distanceKm = selectedRunner.distance.toFixed(2);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -252,9 +253,9 @@ export default function RunnerDetail({ runnerId, onClose }: RunnerDetailProps) {
             <VitalCard
               icon={<Activity size={16} />}
               label="配速"
-              value={selectedRunner.pace}
-              unit="/km"
-              normalRange="240-480"
+              value={parseFloat(selectedRunner.pace.toFixed(1))}
+              unit="min/km"
+              normalRange="3-8"
               isAbnormal={false}
               color="amber"
             />

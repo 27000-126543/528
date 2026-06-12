@@ -43,16 +43,16 @@ export function generateSupplyStations(): SupplyStation[] {
     const trackPoint = getTrackPointAtDistance(distance);
     const waterMax = randomInt(200, 500);
     const gelMax = randomInt(100, 300);
-    const waterStockRate = randomInRange(0.3, 1);
-    const gelStockRate = randomInRange(0.3, 1);
+    const waterStockRate = randomInRange(0.1, 1);
+    const gelStockRate = randomInRange(0.1, 1);
     const waterStock = Math.round(waterMax * waterStockRate);
     const gelStock = Math.round(gelMax * gelStockRate);
 
     let status: SupplyStation['status'] = 'normal';
     const minRate = Math.min(waterStockRate, gelStockRate);
-    if (minRate < 0.3) {
+    if (minRate < 0.1) {
       status = 'critical';
-    } else if (minRate < 0.5) {
+    } else if (minRate < 0.2) {
       status = 'low';
     }
 

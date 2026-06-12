@@ -40,7 +40,7 @@ export default function StatusBar() {
   }, []);
 
   const totalRunners = runners.length;
-  const finishedRunners = runners.filter((r) => r.distance >= 42195).length;
+  const finishedRunners = runners.filter((r) => r.distance >= 42.195).length;
   const abnormalCount = runners.filter((r) => r.isAbnormal).length;
   const systemStatus = abnormalCount === 0 ? '正常' : '预警';
 

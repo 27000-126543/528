@@ -22,7 +22,7 @@ export default function RightPanel({ children, title = '数据面板' }: RightPa
   const runners = useRunnerStore((state) => state.runners);
 
   const totalRunners = runners.length;
-  const finishedRunners = runners.filter((r) => r.distance >= 42195).length;
+  const finishedRunners = runners.filter((r) => r.distance >= 42.195).length;
   const abnormalRunners = runners.filter((r) => r.isAbnormal).length;
   const avgHeartRate =
     runners.length > 0 ? Math.round(runners.reduce((acc, r) => acc + r.heartRate, 0) / runners.length) : 0;

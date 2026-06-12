@@ -20,7 +20,7 @@ export default function Reports() {
   const { vehicles } = useMediaStore();
 
   const totalRunners = runners.length;
-  const finishedRunners = runners.filter((r) => r.distance >= 42195).length;
+  const finishedRunners = runners.filter((r) => r.distance >= 42.195).length;
   const abnormalRunners = runners.filter((r) => r.isAbnormal).length;
   const avgHeartRate =
     runners.length > 0

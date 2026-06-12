@@ -35,7 +35,12 @@ export default function Sidebar() {
   const location = useLocation();
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
 
-  const activeKey = navItems.find((item) => location.pathname.startsWith(item.path))?.key || 'home';
+  const activeKey = navItems.find((item) => {
+    if (item.path === '/') {
+      return location.pathname === '/';
+    }
+    return location.pathname.startsWith(item.path);
+  })?.key || 'home';
 
   return (
     <div

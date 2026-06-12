@@ -94,8 +94,8 @@ export default function Runners() {
         align: 'right',
         render: (value) => {
           const pace = Number(value);
-          const min = Math.floor(pace / 60);
-          const sec = pace % 60;
+          const min = Math.floor(pace);
+          const sec = Math.round((pace - min) * 60);
           return (
             <span className="font-mono tabular-nums text-amber-400">
               {min}'{sec.toString().padStart(2, '0')}"
@@ -112,7 +112,7 @@ export default function Runners() {
         align: 'right',
         render: (value) => (
           <span className="font-mono tabular-nums text-cyan-400">
-            {(Number(value) / 1000).toFixed(1)} km
+            {Number(value).toFixed(1)} km
           </span>
         ),
       },
@@ -185,7 +185,7 @@ export default function Runners() {
             />
             <StatCard
               title="平均配速"
-              value={`${Math.floor(avgPace / 60)}'${(avgPace % 60).toString().padStart(2, '0')}"`}
+              value={`${Math.floor(avgPace)}'${Math.round((avgPace - Math.floor(avgPace)) * 60).toString().padStart(2, '0')}"`}
               icon={<Timer size={20} />}
               color="amber"
             />
